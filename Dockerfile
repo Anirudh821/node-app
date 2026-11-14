@@ -1,7 +1,6 @@
-FROM  python:3.12-slim
+FROM node:22-alpine
 WORKDIR /app
-COPY requrments.txt .
-RUN pip install --no-cache-dir -r requrments.txt 
+COPY package*.json .
+RUN npm install --omit=dev && npm cache clean --force
 COPY . .
-EXPOSE 8501
-CMD [ "streamlit" ,"run", "index.py", "--server.port=8501", "--server.address=0.0.0.0" ]
+CMD [ "node","app.js" ]
