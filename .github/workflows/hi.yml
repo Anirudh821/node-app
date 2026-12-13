@@ -19,7 +19,7 @@ jobs:
           node-version: '20.4'
           
       - name: build npm
-        run: npm build
+        run: npm install
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
