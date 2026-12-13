@@ -1,0 +1,31 @@
+name: My First CI
+
+on: 
+  push:
+    branches: ['main']
+
+jobs:
+  build:
+    name: My Second BUild
+    runs-on: ubuntu-slim
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20.4'
+          cache: 'npm'
+          
+      - name: build npm
+        run: npm build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: node-build-artifact
+          path: dist/
+          retention-days: 7
+    
