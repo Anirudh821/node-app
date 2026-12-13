@@ -25,6 +25,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: node-build-artifact
-          path: dist/
-          retention-days: 7
+          path: |
+            package*
     
