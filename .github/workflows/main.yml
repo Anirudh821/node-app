@@ -1,20 +1,30 @@
-name: myCI
+name: My First CI
 
 on: 
-  push: 
+  push:
     branches: ['main']
 
 jobs:
   build:
-    name: mycode build
-    runs-on: ubuntu-22.04
+    name: My Second BUild
+    runs-on: ubuntu-slim
+
     steps:
-      - uses: actions/checkout@v4
+      - name: checkout
+        uses: actions/checkout@v4
 
-      - name: myactions
-        run: echo "HI Anirudh"
-        
-      
-      
-      
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20.4'
+          
+      - name: build npm
+        run: npm install
 
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: node-build-artifact
+          path: dist/
+          retention-days: 7
+    
