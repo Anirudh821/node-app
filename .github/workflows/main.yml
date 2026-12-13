@@ -1,0 +1,20 @@
+name: myCI
+
+on: 
+  push: 
+    branches: ['main']
+
+jobs:
+  build:
+    name: mycode build
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: myactions
+        run: echo "HI Anirudh"
+        
+      
+      
+      
+
